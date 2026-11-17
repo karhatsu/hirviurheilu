@@ -217,6 +217,8 @@ window.translations = {
   sport_EUROPEAN: 'Eurooppalainen metsästysammunta',
   sport_ILMAHIRVI: 'Ilmahirvi',
   sport_ILMALUODIKKO: 'Ilmaluodikko',
+  sport_JAHTIHAULIKKO: 'Jahtihaulikko',
+  sport_JAHTIHIRVI: 'Jahtihirvi',
   sport_METSASTYSHAULIKKO: 'Metsästyshaulikko',
   sport_METSASTYSHIRVI: 'Metsästyshirvi',
   sport_METSASTYSLUODIKKO: 'Metsästysluodikko',

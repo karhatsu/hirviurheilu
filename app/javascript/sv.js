@@ -214,6 +214,8 @@ window.translations = {
   sport_EUROPEAN: 'Europeiskt jaktskytte',
   sport_ILMAHIRVI: 'Luftgevärsälg',
   sport_ILMALUODIKKO: 'Luftgevärstjäder',
+  sport_JAHTIHAULIKKO: 'Jakthagel',
+  sport_JAHTIHIRVI: 'Jaktälg',
   sport_METSASTYSHAULIKKO: 'Jaktskytte',
   sport_METSASTYSHIRVI: 'Älgskytte',
   sport_METSASTYSLUODIKKO: 'Tjäderskytte',

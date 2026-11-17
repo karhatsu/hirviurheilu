@@ -161,6 +161,8 @@ fi:
     RUN: Hirvenjuoksu
     ILMAHIRVI: Ilmahirvi
     ILMALUODIKKO: Ilmaluodikko
+    JAHTIHAULIKKO: Jahtihaulikko
+    JAHTIHIRVI: Jahtihirvi
     METSASTYSHIRVI: Metsästyshirvi
     METSASTYSLUODIKKO: Metsästysluodikko
     METSASTYSHAULIKKO: Metsästyshaulikko

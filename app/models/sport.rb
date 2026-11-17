@@ -11,12 +11,14 @@ class Sport
   METSASTYSTRAP = "METSASTYSTRAP"
   PIENOISHIRVI = "PIENOISHIRVI"
   PIENOISLUODIKKO = "PIENOISLUODIKKO"
+  JAHTIHIRVI = "JAHTIHIRVI"
+  JAHTILUODIKKO = "JAHTILUODIKKO"
   NORDIC = "NORDIC"
   EUROPEAN = "EUROPEAN"
 
   ALL_KEYS = [Sport::RUN, Sport::SKI, Sport::ILMAHIRVI, Sport::ILMALUODIKKO, Sport::METSASTYSHIRVI,
               Sport::METSASTYSLUODIKKO, Sport::METSASTYSHAULIKKO, Sport::METSASTYSTRAP, Sport::PIENOISHIRVI,
-              Sport::PIENOISLUODIKKO, Sport::NORDIC, Sport::EUROPEAN]
+              Sport::PIENOISLUODIKKO, JAHTIHIRVI, JAHTILUODIKKO, Sport::NORDIC, Sport::EUROPEAN]
 
   BASE_CONFIGS = {
       SKI_AND_RUN: {
@@ -156,6 +158,23 @@ class Sport
           shot_count: 30,
           shots_per_extra_round: 2,
           default_series: [['S13', ['T13', 'P13']]] + BASE_CONFIGS[:SHOOTING][:default_series],
+        }
+      ),
+      JAHTIHIRVI: BASE_CONFIGS[:SHOOTING].merge(
+        {
+          name: 'Jahtihirvi',
+          final_round: [10],
+          final_round_shot_count: 10,
+          final_round_competitors_count: 5,
+          shots_per_extra_round: 2,
+          default_series: [['S20'], ['N'], ['Y'], ['Y65']],
+        }
+      ),
+      JAHTIHAULIKKO: SHOTGUN_CONFIG.merge(
+        {
+          name: 'Jahtihaulikko',
+          final_round_competitors_count: 5,
+          default_series: [['S20'], ['N'], ['Y'], ['Y65']],
         }
       ),
       NORDIC: BASE_CONFIGS[:SHOOTING].merge(

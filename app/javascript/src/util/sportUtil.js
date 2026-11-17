@@ -9,6 +9,8 @@ export const sportKeys = [
   'METSASTYSTRAP',
   'PIENOISHIRVI',
   'PIENOISLUODIKKO',
+  'JAHTIHIRVI',
+  'JAHTIHAULIKKO',
   'NORDIC',
   'EUROPEAN',
 ]
