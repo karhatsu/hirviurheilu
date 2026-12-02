@@ -10,17 +10,18 @@ import { del, get, post, put } from '../../util/apiClient'
 import TeamCompetitionForm from './TeamCompetitionForm'
 import Message from '../../common/Message'
 import useTitle from '../../util/useTitle'
+import { raceEnums } from '../../util/enums'
 
-const emptyTeamCompetition = {
+const emptyTeamCompetition = race => ({
   name: '',
-  teamCompetitorCount: 3,
+  teamCompetitorCount: race.level >= raceEnums.level.national ? 5 : 3,
   multipleTeams: false,
   showPartialTeams: false,
   useTeamName: false,
   nationalRecord: '',
   seriesIds: [],
   ageGroupIds: [],
-}
+})
 
 const sorter = (a, b) => a.name.localeCompare(b.name)
 
@@ -149,7 +150,7 @@ const TeamCompetitionsPage = () => {
     return (
       <TeamCompetitionForm
         errors={formErrors}
-        initialData={{ ...emptyTeamCompetition }}
+        initialData={{ ...emptyTeamCompetition(race) }}
         onCancel={() => setAdding(false)}
         onSave={onCreate}
         race={race}
