@@ -1488,10 +1488,30 @@ describe Competitor do
     end
 
     context "when the competitor has worse time than the best time" do
-      context 'and the race is before 2022' do
+      context 'and the race was before 2017' do
+        let(:race_start_date) { '2016-12-31' }
+
+        context 'and the rounded time (to closest 10 seconds down) is the same as the best time rounded' do
+          let(:diff_to_competitor2) { 6 } # 3 + 6 = 9 => 00
+
+          it 'should be 300'  do
+            expect(competitor.time_points).to eq(300)
+          end
+        end
+
+        context 'and the rounded time is over 5 minutes worse' do
+          let(:diff_to_competitor2) { 6 * 60 - 2 }
+
+          it 'should be 300 - 1 point for every 10 seconds' do
+            expect(competitor.time_points).to eq(300 - 6 * 6)
+          end
+        end
+      end
+
+      context 'and the race is 2017-2021' do
         let(:race_start_date) { '2021-12-31' }
 
-        context 'when the rounded time (to closest 10 seconds down) is the same as the best time rounded' do
+        context 'and the rounded time (to closest 10 seconds down) is the same as the best time rounded' do
           let(:diff_to_competitor2) { 6 } # 3 + 6 = 9 => 00
 
           it 'should be 300'  do
@@ -1522,9 +1542,27 @@ describe Competitor do
             expect(competitor.time_points).to eq(298)
           end
         end
+
+        context 'and the rounded time is over 5 minutes worse' do
+          let(:diff_to_competitor2) { 6 * 60 - 2 }
+
+          describe '2017-01-01' do
+            let(:race_start_date) { '2017-01-01' }
+
+            it 'should be 300 - 1 point for every 10 seconds for the first 5 min, then -1 point for every 20 second' do
+              expect(competitor.time_points).to eq(300 - 5 * 6 - 3)
+            end
+          end
+
+          describe '2021-12-31' do
+            it 'should be 300 - 1 point for every 10 seconds for the first 5 min, then -1 point for every 20 second' do
+              expect(competitor.time_points).to eq(300 - 5 * 6 - 3)
+            end
+          end
+        end
       end
 
-      context 'and the race is 2022 or after' do
+      context 'and the race is 2022-2026' do
         let(:race_start_date) { '2022-01-01' }
 
         context 'when the time is 1 second slower than the best time' do
@@ -1558,25 +1596,35 @@ describe Competitor do
             expect(competitor.time_points).to eq(299)
           end
         end
-      end
-    end
 
-    context 'when the rounded time is over 5 minutes worse' do
-      let(:diff_to_competitor2) { 6 * 60 - 2 }
+        context 'and the time is over 5 minutes worse' do
+          let(:diff_to_competitor2) { 6 * 60 - 1 } # 5 min 59 sec
 
-      context 'and the race was before 2017' do
-        let(:race_start_date) { '2016-12-31' }
+          describe '2022-01-01' do
+            it 'should be 300 - 1 point for every 10 seconds for the first 5 min, then -1 point for every 20 second' do
+              expect(competitor.time_points).to eq(300 - 5 * 6 - 2)
+            end
+          end
 
-        it 'should be 300 - 1 point for every 10 seconds' do
-          expect(competitor.time_points).to eq(300 - 6 * 6)
+          describe '2026-12-31' do
+            let(:race_start_date) { '2026-12-31' }
+
+            it 'should be 300 - 1 point for every 10 seconds for the first 5 min, then -1 point for every 20 second' do
+              expect(competitor.time_points).to eq(300 - 5 * 6 - 2)
+            end
+          end
         end
       end
 
-      context 'and the race is 2017 or later' do
-        let(:race_start_date) { '2017-01-01' }
+      context 'and the race is 2027 or later' do
+        let(:race_start_date) { '2027-01-01' }
 
-        it 'should be 300 - 1 point for every 10 seconds for the first 5 min, then -1 point for every 20 second' do
-          expect(competitor.time_points).to eq(300 - 5 * 6 - 3)
+        context 'and the time is over 5 minutes worse' do
+          let(:diff_to_competitor2) { 6 * 60 - 1 } # 5 min 59 sec
+
+          it 'should not have the special rule for times worse than 5 minutes' do
+            expect(competitor.time_points).to eq(300 - 5 * 6 - 5)
+          end
         end
       end
     end

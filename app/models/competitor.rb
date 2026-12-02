@@ -797,16 +797,18 @@ class Competitor < ApplicationRecord
     end
   end
 
+  FIVE_MINUTES = 5 * 60
+
   def calculate_time_points(own_time, best_time)
     seconds_diff = round_seconds(own_time) - round_seconds(best_time)
-    if seconds_diff <= 5 * 60 || race.year < 2017
-      points = 300 - seconds_diff / 10
+    if race.year >= 2017 && race.year <= 2026 && seconds_diff > FIVE_MINUTES
+      # 2017-2026: -1 point / every 10 seconds until 5 minutes, -1 point / every 20 seconds after that
+      points = 300 - FIVE_MINUTES / 10 - (seconds_diff - FIVE_MINUTES) / 20
     else
-      # 0-5 min: -1 point / every 10 seconds, 5- min: -1 point / every 20 seconds
-      points = 300 - 5 * 6 - (seconds_diff - 5 * 60) / 20
+      # normal: -1 point / every 10 seconds
+      points = 300 - seconds_diff / 10
     end
-    return points.to_i if points >= 0
-    0
+    points >= 0 ? points.to_i : 0
   end
 
   def round_seconds(seconds)
