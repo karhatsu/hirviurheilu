@@ -799,7 +799,7 @@ class Competitor < ApplicationRecord
 
   def calculate_time_points(own_time, best_time)
     seconds_diff = round_seconds(own_time) - round_seconds(best_time)
-    if seconds_diff <= 5 * 60 || race.year < 2017
+    if seconds_diff <= 5 * 60 || race.year < 2017 || race.year >= 2027
       points = 300 - seconds_diff / 10
     else
       # 0-5 min: -1 point / every 10 seconds, 5- min: -1 point / every 20 seconds
