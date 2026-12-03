@@ -168,6 +168,8 @@ class Sport
       JAHTIHIRVI: BASE_CONFIGS[:SHOOTING].merge(
         {
           name: 'Jahtihirvi',
+          qualification_round: [10],
+          qualification_round_shot_count: 10,
           final_round: [10],
           final_round_shot_count: 10,
           final_round_competitors_count: 5,
