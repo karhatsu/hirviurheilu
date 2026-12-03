@@ -174,14 +174,14 @@ class Sport
           final_round_shot_count: 10,
           final_round_competitors_count: 5,
           shots_per_extra_round: 2,
-          default_series: [['S20'], ['N'], ['Y'], ['Y65']],
+          default_series: [['S20'], ['N'], ['Y'], ['S65']],
         }
       ),
       JAHTIHAULIKKO: SHOTGUN_CONFIG.merge(
         {
           name: 'Jahtihaulikko',
           final_round_competitors_count: 5,
-          default_series: [['S20'], ['N'], ['Y'], ['Y65']],
+          default_series: [['S20'], ['N'], ['Y'], ['S50'], ['S60'], ['S70']],
         }
       ),
       NORDIC: BASE_CONFIGS[:SHOOTING].merge(
