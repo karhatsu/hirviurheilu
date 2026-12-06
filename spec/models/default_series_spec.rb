@@ -30,10 +30,10 @@ describe DefaultSeries do
         expect(ds.default_age_groups[1].min_competitors).to eq(0)
       end
 
-      it "should have N65 with several age groups as last series" do
+      it "should have N70 with several age groups as last series" do
         ds = DefaultSeries.all(sport).last
-        expect(ds.name).to eq('N65')
-        expect(ds.default_age_groups.length).to eq(5)
+        expect(ds.name).to eq('N70')
+        expect(ds.default_age_groups.length).to eq(4)
       end
     end
 
@@ -47,9 +47,9 @@ describe DefaultSeries do
         expect(ds.default_age_groups[1].name).to eq('P16')
       end
 
-      it "should have N65 without age groups as last series" do
+      it "should have N70 without age groups as last series" do
         ds = DefaultSeries.all(sport).last
-        expect(ds.name).to eq('N65')
+        expect(ds.name).to eq('N70')
         expect(ds.default_age_groups.length).to eq(0)
       end
     end
@@ -64,9 +64,9 @@ describe DefaultSeries do
         expect(ds.default_age_groups[1].name).to eq('P13')
       end
 
-      it "should have N65 without age groups as last series" do
+      it "should have N70 without age groups as last series" do
         ds = DefaultSeries.all(sport).last
-        expect(ds.name).to eq('N65')
+        expect(ds.name).to eq('N70')
         expect(ds.default_age_groups.length).to eq(0)
       end
     end
