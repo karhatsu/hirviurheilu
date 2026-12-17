@@ -84,6 +84,7 @@ Hirviurheilu::Application.configure do
 
   Rails.application.config.middleware.use ExceptionNotification::Rack, {
     ignore_exceptions: %w[ActionDispatch::Http::MimeNegotiation::InvalidType ActionController::UnknownHttpMethod ActionController::BadRequest] + ExceptionNotifier.ignored_exceptions,
+    error_grouping: true,
     email: {
       sender_address: 'errors@hirviurheilu.com',
       exception_recipients: ADMIN_EMAIL
